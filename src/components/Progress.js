@@ -1,4 +1,7 @@
-function Progress({ index, numQuestions, points, maxPoints, answer }) {
+import { useQuestions } from "../context/QuestionContext";
+
+function Progress() {
+  const { index, numQuestions, points, maxPoints, answer } = useQuestions();
   return (
     <header className="progress">
       <progress max={numQuestions} value={index + Number(answer !== null)} />
